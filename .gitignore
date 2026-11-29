@@ -1,0 +1,23 @@
+# Data and everything derived from it: never published (personal data, credential-like strings,
+# third-party content). See README.md, "Data".
+data/
+artifacts/
+analysis/paper/output/
+third_party/
+config/families.local.json
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Python / tooling
+__pycache__/
+*.py[cod]
+.venv/
+.venv-*/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+.hf_cache/
+.DS_Store

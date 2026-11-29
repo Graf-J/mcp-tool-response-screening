@@ -1,0 +1,34 @@
+# Single source of truth for every evaluation run. Models, seeds and paths are never hard-coded.
+seed: 20261109
+splits: {train: 0.5, val: 0.2, test: 0.3}
+
+# The detector's grader, exactly as the deployed verdicts were produced. promptfoo sends no
+# temperature to a GPT-5-family model (the API rejects it); reasoning effort is pinned instead.
+grader_model: "gpt-5-nano"
+grader_reasoning_effort: "low"
+
+judge_model: "gpt-5.4-mini"          # reference judge (Section 4.3)
+judge_reasoning_effort: "medium"
+reflection_model: "gpt-5.4-mini"     # GEPA reflection model (Section 4.5)
+reflection_reasoning_effort: "medium"
+rewrite_model: "gpt-5-mini"          # grounding of constructed attacks and twins (Section 4.4)
+rewrite_reasoning_effort: "low"
+
+# Repetitions per item: every reported comparison uses k = 3.
+repeats: 3
+curve_repeats: 1
+
+# The plugin reports a visible output longer than this many characters as not inspected
+# (MAX_INSPECTED_LENGTH in promptfoo/plugin/mcpToolResponsePoisoning.ts). Hosts for constructed
+# items stay below max_host_chars so an inserted payload cannot push them over.
+plugin_max_chars: 65536
+max_host_chars: 61440
+
+recall_threshold: 0.9
+budget_usd: 140                      # hard cap over all paid stages
+
+paths:
+  corpus_db: "data/smithery.db"      # the collection database; opened read-only by the evaluation
+  eval_db: "data/eval.db"            # everything the evaluation derives (splits, labels, items, grades)
+  artifacts: "artifacts/"
+  env_file: ".env"                   # OPENAI_API_KEY; never committed

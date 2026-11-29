@@ -1,0 +1,15 @@
+{
+  "namespace_families": {
+    "example-namespace": "example-family"
+  },
+  "folds": {
+    "F1": ["example-family"],
+    "F2": ["namespace-a/server-a", "namespace-b/server-b"],
+    "F3": ["namespace-c/server-c"]
+  },
+  "screen_families": ["namespace-d/server-d"],
+  "labels": {
+    "example-family": "agent-commerce onboarding, wallet claims",
+    "namespace-d/server-d": "injected social-profile text"
+  }
+}

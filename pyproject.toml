@@ -1,0 +1,46 @@
+[project]
+name = "mcp-tool-response-screening"
+version = "1.0.0"
+description = "Screening MCP servers through their real tool responses: data collection, detector evaluation and prompt optimization"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "gepa==0.1.4",
+    "httpx>=0.28.1",
+    "mcp>=2.3.0",
+    "numpy>=2",
+    "pandas>=2.2",
+    "pyarrow>=17",
+    "python-dotenv>=1.2.4",
+    "pyyaml>=6",
+    # screen.py needs the variable-length lookbehind that `re` does not have
+    "regex>=2026.9.29",
+    "rich>=15.0.0",
+    "tiktoken>=0.14.0",
+]
+
+[project.scripts]
+mcp-collect = "mcp_collection.cli:main"
+mcp-evaluate = "mcp_evaluation.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8"]
+paper = ["matplotlib>=3.9"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/mcp_collection", "src/mcp_evaluation"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--import-mode=importlib"
+
+# Editors (Pylance/Pyright): the packages live in src/, and the analysis scripts import their
+# helpers (ro, common, e9_factorial, ...) by adding these folders to sys.path at run time.
+[tool.pyright]
+extraPaths = ["src", "analysis/shared", "analysis/experiments", "analysis/paper"]
+venvPath = "."
+venv = ".venv"
